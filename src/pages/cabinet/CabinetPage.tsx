@@ -10,7 +10,6 @@ import CabinetProfile from './CabinetProfile';
 import CabinetCertificates from './CabinetCertificates';
 import { useAuth } from '../../context/auth';
 import { api } from '../../api/client';
-import Logo from '../../components/Logo';
 
 export type CabinetTab = 'home' | 'services' | 'structure' | 'applications' | 'bonuses' | 'chat' | 'profile' | 'certificates';
 
@@ -81,7 +80,7 @@ export default function CabinetPage({ onLogout }: CabinetPageProps) {
 
   const renderContent = () => {
     switch (activeTab) {
-      case 'home': return <CabinetHome onNavigate={setActiveTab} />;
+      case 'home': return <CabinetHome />;
       case 'services': return <CabinetServices onNavigateToCertificates={() => setActiveTab('certificates')} />;
       case 'structure': return <CabinetStructure />;
       case 'applications': return <CabinetApplications />;
@@ -89,52 +88,30 @@ export default function CabinetPage({ onLogout }: CabinetPageProps) {
       case 'chat': return <CabinetChat initialChatType={chatType} />;
       case 'certificates': return <CabinetCertificates onNavigateToChat={() => handleNavigateToChat('bonus')} />;
       case 'profile': return <CabinetProfile />;
-      default: return <CabinetHome onNavigate={setActiveTab} />;
+      default: return <CabinetHome />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F7FA]">
+    <div className="min-h-screen bg-[#F5F7FA]">
       {/* Header */}
-      <header className="bg-white/90 backdrop-blur border-b border-gray-100 sticky top-0 z-40">
-        <div className="mx-auto flex h-14 w-full max-w-[1120px] items-center gap-3 px-4">
+      <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
+        <div className="w-full max-w-[430px] sm:max-w-[640px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1280px] mx-auto px-4 h-14 flex items-center justify-between">
           <button
             onClick={() => setMenuOpen(true)}
-            className="-ml-2 flex h-10 w-10 items-center justify-center"
+            className="w-10 h-10 flex items-center justify-center -ml-2"
           >
             <Menu size={22} className="text-gray-700" />
           </button>
-          <div className="flex items-center gap-2">
-            <Logo height={28} />
-            <b className="text-[14px]">Страховой Клуб</b>
-          </div>
-          {/* Десктоп-навигация */}
-          <nav className="ml-4 hidden items-center gap-0.5 md:flex">
-            {sideMenuItems.filter((i) => i.id !== 'profile' && i.id !== 'certificates').map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors ${
-                  activeTab === item.id ? 'bg-[#EAF0FF] font-semibold text-[#2D6BFF]' : 'text-gray-500 hover:bg-gray-100'
-                }`}
-              >
-                {item.label}
-                {item.id === 'chat' && unreadTotal > 0 && (
-                  <span className="ml-1.5 rounded-full bg-red-500 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                    {unreadTotal > 99 ? '99+' : unreadTotal}
-                  </span>
-                )}
-              </button>
-            ))}
-          </nav>
-          <div className="ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF0FF]">
-            <span className="text-xs font-bold text-[#2D6BFF]">{userInitials}</span>
+          <h1 className="text-base font-semibold text-gray-900">Личный кабинет</h1>
+          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+            <span className="text-xs font-bold text-blue-600">{userInitials}</span>
           </div>
         </div>
       </header>
 
       {/* Content */}
-      <main className="mx-auto w-full max-w-[1120px]">
+      <main className="w-full max-w-[430px] sm:max-w-[640px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1280px] mx-auto">
         {renderContent()}
       </main>
 
@@ -144,15 +121,14 @@ export default function CabinetPage({ onLogout }: CabinetPageProps) {
           <div className="absolute inset-0 bg-black/30" onClick={() => setMenuOpen(false)} />
           <div className="absolute left-0 top-0 bottom-0 w-[280px] bg-white shadow-xl">
             {/* Menu Header */}
-            <div className="flex h-14 items-center justify-between border-b border-gray-100 px-4">
+            <div className="flex items-center justify-between px-4 h-14 border-b border-gray-100">
               <button onClick={() => setMenuOpen(false)} className="w-10 h-10 flex items-center justify-center -ml-2">
                 <X size={22} className="text-gray-700" />
               </button>
-              <div className="flex items-center gap-2">
-                <Logo height={24} />
-                <b className="text-[13px]">Страховой Клуб</b>
+              <span className="text-base font-semibold text-gray-900">Личный кабинет</span>
+              <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                <span className="text-xs font-bold text-blue-600">{userInitials}</span>
               </div>
-              <div className="w-10" />
             </div>
 
             {/* Menu Items */}
@@ -165,7 +141,7 @@ export default function CabinetPage({ onLogout }: CabinetPageProps) {
                     setActiveTab(item.id);
                   }}
                   className={`w-full flex items-center gap-4 px-5 py-3.5 text-left transition-colors ${
-                    activeTab === item.id ? 'bg-[#EAF0FF] text-[#2D6BFF]' : 'text-gray-700 hover:bg-gray-50'
+                    activeTab === item.id ? 'bg-blue-50 text-blue-600' : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >
                   <item.icon size={20} />
@@ -216,14 +192,14 @@ export default function CabinetPage({ onLogout }: CabinetPageProps) {
       )}
 
       {/* Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-100 bg-white/95 backdrop-blur md:hidden">
+      <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] sm:max-w-[640px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1280px] mx-auto bg-white border-t border-gray-100 z-40">
         <div className="flex items-center justify-around h-16">
           {bottomNavItems.map((item) => (
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
               className={`flex flex-col items-center gap-1 py-1 px-2 transition-colors ${
-                activeTab === item.id ? 'text-[#2D6BFF]' : 'text-gray-400'
+                activeTab === item.id ? 'text-blue-600' : 'text-gray-400'
               }`}
             >
               <span className="relative">
@@ -241,7 +217,7 @@ export default function CabinetPage({ onLogout }: CabinetPageProps) {
       </nav>
 
       {/* Bottom padding for tab bar */}
-      <div className="h-16 md:hidden" />
+      <div className="h-16" />
     </div>
   );
 }

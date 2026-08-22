@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle, Clock, MessageCircle } from 'lucide-react';
+import { CheckCircle, Clock, MessageCircle, Plus } from 'lucide-react';
 import { api, type Application } from '../../api/client';
 import { useAuth } from '../../context/auth';
 import ChatView from '../../components/ChatView';
@@ -40,6 +40,8 @@ const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('ru-RU');
 export default function CabinetApplications() {
   const { accessToken } = useAuth();
   const [apps, setApps] = useState<Application[]>([]);
+  const [showNew, setShowNew] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [activeChat, setActiveChat] = useState<{ id: string; title: string } | null>(null);
 
   const load = () => {
@@ -48,6 +50,18 @@ export default function CabinetApplications() {
   };
 
   useEffect(load, [accessToken]);
+
+  const handleCreate = async (product: string) => {
+    if (!accessToken || creating) return;
+    setCreating(true);
+    try {
+      await api.createApplication(product, accessToken);
+      setShowNew(false);
+      load();
+    } finally {
+      setCreating(false);
+    }
+  };
 
   return (
     <div className="px-4 py-5 space-y-3">
@@ -59,14 +73,39 @@ export default function CabinetApplications() {
           onBack={() => setActiveChat(null)}
         />
       )}
-      {/* Создание заявки — только через «Быстрые действия» на Главной */}
-      <div className="mb-4">
+      <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-bold text-gray-900">Мои заявки</h2>
+        <button
+          onClick={() => setShowNew((v) => !v)}
+          className="flex items-center gap-1 text-sm text-blue-600 font-medium"
+        >
+          <Plus size={16} /> Создать
+        </button>
       </div>
+
+      {showNew && (
+        <div className="bg-white rounded-2xl p-4 shadow-sm">
+          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+            Выберите продукт
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {Object.entries(PRODUCT_META).map(([key, meta]) => (
+              <button
+                key={key}
+                onClick={() => handleCreate(key)}
+                disabled={creating}
+                className="flex items-center gap-2 px-3 py-2.5 bg-gray-50 hover:bg-blue-50 rounded-xl text-sm text-gray-700 hover:text-blue-700 transition-colors disabled:opacity-50"
+              >
+                <span>{meta.icon}</span> {meta.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {apps.length === 0 ? (
         <p className="text-xs text-gray-400 py-8 text-center bg-white rounded-2xl shadow-sm">
-          Заявок пока нет — создайте первую из «Быстрых действий» на Главной.
+          Заявок пока нет. Нажмите «Создать», чтобы оформить первую.
         </p>
       ) : (
         apps.map((app) => {

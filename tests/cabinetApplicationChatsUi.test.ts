@@ -20,10 +20,9 @@ test('burger menu has no duplicate logout action in a danger zone', async () => 
   assert.doesNotMatch(cabinetPage, /Опасная зона/);
 });
 
-test('landing header exposes login CTA and anchor navigation', async () => {
+test('landing header has no login CTA after the landing cleanup', async () => {
   const header = await read('src/sections/Header.tsx');
 
-  assert.match(header, /max-w-\[1120px\]/);
-  assert.match(header, /Войти/);
-  assert.match(header, /onOpenAuth/);
+  assert.match(header, /max-w-\[430px\]/);
+  assert.doesNotMatch(header, /Войти/);
 });

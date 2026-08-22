@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import Header from './sections/Header';
-import NewHero from './sections/new/NewHero';
-import LevelsStack from './sections/new/LevelsStack';
-import BonusCalculator from './sections/new/BonusCalculator';
-import ProductsSection from './sections/new/ProductsSection';
-import PartnersSection from './sections/new/PartnersSection';
-import NewFooter from './sections/new/NewFooter';
+import HeroSection from './sections/HeroSection';
+import HowItWorksSection from './sections/HowItWorksSection';
+import SpendBonusesSection from './sections/SpendBonusesSection';
+import InsuranceCompaniesSection from './sections/InsuranceCompaniesSection';
+import SupportSection from './sections/SupportSection';
+import RegistrationSection from './sections/RegistrationSection';
+import ServicesSection from './sections/ServicesSection';
+import Footer from './sections/Footer';
 import CabinetPage from './pages/cabinet/CabinetPage';
 import ManagerPage from './pages/manager/ManagerPage';
 import InviteAcceptPage from './pages/manager/InviteAcceptPage';
@@ -79,33 +81,41 @@ export default function App() {
     );
   }
 
-  // Main landing page — новый дизайн (светлый финтех + игровая подача бонусов)
+  // Main landing page
   return (
-    <div className="min-h-screen bg-[#F6F7FA] text-[#131722]">
-      <Header onOpenAuth={() => openAuth('login')} />
-      <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 md:px-6 md:pb-10">
-        <NewHero onOpenAuth={() => openAuth('login')} />
-        <div className="grid items-start gap-2 md:grid-cols-2 md:gap-6">
-          <LevelsStack />
-          <BonusCalculator />
-        </div>
-        <ProductsSection />
-        <PartnersSection />
-        <NewFooter />
-      </main>
+    <div className="min-h-screen bg-gray-100 flex justify-center">
+      <div className="w-full max-w-[430px] sm:max-w-[640px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1280px] mx-auto bg-white shadow-2xl shadow-gray-200/50 relative">
+        <Header />
+        <main>
+          <HeroSection />
 
-      {/* Mobile sticky CTA */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#F6F7FA]/90 p-3.5 pb-[calc(14px+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
-        <button
-          onClick={() => openAuth('login')}
-          className="h-[54px] w-full rounded-[18px] bg-gradient-to-r from-[#2D6BFF] to-[#00B3C6] text-[15px] font-extrabold text-white shadow-[0_10px_26px_rgba(0,179,198,0.4)] transition active:scale-[0.98]"
-        >
-          Войти в личный кабинет
-        </button>
+          {/* Entry button */}
+          <div className="px-5 py-4 bg-mobile-gradient">
+            <button
+              onClick={() => openAuth('login')}
+              className="w-full h-14 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-base font-bold rounded-2xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <polyline points="10 17 15 12 10 7" />
+                <line x1="15" y1="12" x2="3" y2="12" />
+              </svg>
+              Войти в личный кабинет
+            </button>
+            <p className="text-center text-xs text-gray-500 mt-2">Вход по номеру телефона и коду из SMS</p>
+          </div>
+
+          <ServicesSection />
+          <HowItWorksSection onOpenAuth={() => openAuth('register')} />
+          <SpendBonusesSection />
+          <InsuranceCompaniesSection />
+          <SupportSection />
+          <RegistrationSection />
+        </main>
+        <Footer />
+        <ChatWidget />
+        <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} initialMode={authMode} />
       </div>
-
-      <ChatWidget />
-      <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} initialMode={authMode} />
     </div>
   );
 }
