@@ -23,6 +23,6 @@ test('burger menu has no duplicate logout action in a danger zone', async () => 
 test('landing header has no login CTA after the landing cleanup', async () => {
   const header = await read('src/sections/Header.tsx');
 
-  assert.match(header, /max-w-\[430px\]/);
+  assert.match(header, /max-w-7xl/);
   assert.doesNotMatch(header, /Войти/);
 });
